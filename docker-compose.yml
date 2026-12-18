@@ -9,7 +9,7 @@ services:
     container_name: portfolio
     restart: unless-stopped
     ports:
-      - "${PORT:-8080}:8080"
+      - "127.0.0.1:${PORT:-8080}:8080"
     read_only: true
     tmpfs:
       - /var/cache/nginx:size=16m
@@ -29,3 +29,29 @@ services:
       timeout: 3s
       retries: 3
       start_period: 5s
+    networks:
+      - portfolio-net
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: portfolio-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env}
+    depends_on:
+      portfolio:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+    networks:
+      - portfolio-net
+
+networks:
+  portfolio-net:
+    driver: bridge

@@ -2,7 +2,7 @@
 
 Personal portfolio website of **Ahmet Yemliha Öner** (Software Engineer · IoT Security & Distributed Systems · M.Sc. Informatics, TUM).
 
-Built as a fast, zero-backend static site with **Vite, React, TypeScript, and Tailwind CSS** — designed to run effortlessly on **low-power VPSs via Docker** (~5–10 MB RAM at runtime) and deploy automatically to **GitHub Pages** (`<username>.github.io` or a project subpath).
+Built as a fast, zero-backend static site with **Vite, React, TypeScript, and Tailwind CSS** — designed to run effortlessly on **low-power VPSs via Docker** (~5–10 MB RAM at runtime) and deploy automatically to **GitHub Pages**.
 
 ## Features
 
@@ -50,18 +50,14 @@ Check health:
 curl http://localhost:8080/healthz
 ```
 
-> Put Caddy, Traefik, or Nginx in front of port `8080` on your VPS for automatic HTTPS.
+> The container binds to `127.0.0.1:8080` by default; put a reverse proxy (Caddy, Traefik, or Nginx) or tunnel in front of it for HTTPS.
 
 ## Deploy to GitHub Pages
 
-The included workflow (`.github/workflows/deploy-pages.yml`) automatically detects whether the repository is served at the root (`<username>.github.io`) or a subpath (`<username>.github.io/<repo>/`) via `actions/configure-pages`.
-
-1. Push this repository to GitHub (e.g. as `yemlihaoner/yemlihaoner.github.io` or `yemlihaoner/portfolio`).
-2. Open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Push to `main` (or trigger the workflow manually from the **Actions** tab).
+The workflow in `.github/workflows/deploy-pages.yml` automatically builds and deploys the site on pushes to `main` (or via manual `workflow_dispatch`), configuring the base path automatically through `actions/configure-pages`.
 
 ## Updating Content
 
 - **Profile, timeline, projects, skills, photos metadata:** edit `src/data/portfolio.ts`.
-- **CV PDF:** replace `public/cv/YemlihaOenerCV_EN.pdf` (accessible at `/cv/` and `/cv/YemlihaOenerCV_EN.pdf`). Note: before pushing to a public repo, verify you're comfortable sharing any contact details or signature inside the PDF.
+- **CV PDF:** replace `public/cv/YemlihaOenerCV_EN.pdf` (accessible at `/cv/` and `/cv/YemlihaOenerCV_EN.pdf`).
 - **Photos:** place EXIF-stripped WebP files in `public/photos/`.
